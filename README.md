@@ -1,3 +1,4 @@
+HEAD
 # React + TypeScript + Vite
 
 This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
@@ -73,3 +74,6 @@ export default defineConfig([
 ])
 
 ```
+
+# gestao-web
+Projeto frontend responsável por gerenciar e retornar aos gerentes dados importantes para tomadas de decisões de vários tipos de comércios/serviços.
