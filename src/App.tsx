@@ -1,0 +1,47 @@
+import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
+import { AuthProvider } from './auth/AuthProvider';
+import { RotaComPermissao } from './auth/RotaComPermissao';
+import { RotaProtegida } from './auth/RotaProtegida';
+import { Layout } from './components/Layout';
+import { MODULOS_EM_CONSTRUCAO } from './modules';
+import { UsuarioDetalhePage } from './pages/admin/UsuarioDetalhePage';
+import { UsuariosPage } from './pages/admin/UsuariosPage';
+import { EmConstrucaoPage } from './pages/EmConstrucaoPage';
+import { InicioPage } from './pages/InicioPage';
+import { LoginPage } from './pages/LoginPage';
+import { NaoEncontradoPage } from './pages/NaoEncontradoPage';
+
+export default function App() {
+  return (
+    <BrowserRouter>
+      <AuthProvider>
+        <Routes>
+          <Route path="/login" element={<LoginPage />} />
+
+          {/* Tudo abaixo exige estar logado */}
+          <Route element={<RotaProtegida />}>
+            <Route element={<Layout />}>
+              <Route index element={<InicioPage />} />
+
+              {/* Administracao: exige poder visualizar o modulo ADMINISTRACAO */}
+              <Route element={<RotaComPermissao modulo="ADMINISTRACAO" />}>
+                <Route path="administracao" element={<Navigate to="/administracao/usuarios" replace />} />
+                <Route path="administracao/usuarios" element={<UsuariosPage />} />
+                <Route path="administracao/usuarios/:id" element={<UsuarioDetalhePage />} />
+              </Route>
+
+              {/* Demais modulos: por enquanto so a tela "em construcao" */}
+              {MODULOS_EM_CONSTRUCAO.map((modulo) => (
+                <Route key={modulo.codigo} element={<RotaComPermissao modulo={modulo.codigo} />}>
+                  <Route path={modulo.rota.slice(1)} element={<EmConstrucaoPage nome={modulo.nome} />} />
+                </Route>
+              ))}
+
+              <Route path="*" element={<NaoEncontradoPage />} />
+            </Route>
+          </Route>
+        </Routes>
+      </AuthProvider>
+    </BrowserRouter>
+  );
+}
