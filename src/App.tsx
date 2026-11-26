@@ -6,6 +6,10 @@ import { Layout } from './components/Layout';
 import { MODULOS_EM_CONSTRUCAO } from './modules';
 import { UsuarioDetalhePage } from './pages/admin/UsuarioDetalhePage';
 import { UsuariosPage } from './pages/admin/UsuariosPage';
+import { ClienteFormPage } from './pages/clientes/ClienteFormPage';
+import { ClientesPage } from './pages/clientes/ClientesPage';
+import { EstoquePage } from './pages/estoque/EstoquePage';
+import { ProdutoFormPage } from './pages/estoque/ProdutoFormPage';
 import { EmConstrucaoPage } from './pages/EmConstrucaoPage';
 import { InicioPage } from './pages/InicioPage';
 import { LoginPage } from './pages/LoginPage';
@@ -28,6 +32,20 @@ export default function App() {
                 <Route path="administracao" element={<Navigate to="/administracao/usuarios" replace />} />
                 <Route path="administracao/usuarios" element={<UsuariosPage />} />
                 <Route path="administracao/usuarios/:id" element={<UsuarioDetalhePage />} />
+              </Route>
+
+              {/* Estoque */}
+              <Route element={<RotaComPermissao modulo="ESTOQUE" />}>
+                <Route path="estoque" element={<EstoquePage />} />
+                <Route path="estoque/novo" element={<ProdutoFormPage />} />
+                <Route path="estoque/:id" element={<ProdutoFormPage />} />
+              </Route>
+
+              {/* Clientes */}
+              <Route element={<RotaComPermissao modulo="CLIENTES" />}>
+                <Route path="clientes" element={<ClientesPage />} />
+                <Route path="clientes/novo" element={<ClienteFormPage />} />
+                <Route path="clientes/:id" element={<ClienteFormPage />} />
               </Route>
 
               {/* Demais modulos: por enquanto so a tela "em construcao" */}

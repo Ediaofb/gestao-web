@@ -1,10 +1,18 @@
 import { requisitar } from './http';
 import type {
   AtualizarUsuario,
+  Cliente,
+  ClienteRequest,
+  ClienteResumo,
+  EstoqueResumo,
   LoginResponse,
   ModuloDto,
+  Movimentacao,
+  MovimentacaoRequest,
   NovoUsuario,
   Permissao,
+  Produto,
+  ProdutoRequest,
   UsuarioDetalhe,
   UsuarioResumo,
 } from './types';
@@ -39,4 +47,54 @@ export const adminApi = {
 
   redefinirSenha: (id: number, senha: string) =>
     requisitar<void>(`/api/v1/admin/usuarios/${id}/senha`, { metodo: 'PUT', corpo: { senha } }),
+};
+
+export const estoqueApi = {
+  resumo: () => requisitar<EstoqueResumo>('/api/v1/estoque/resumo'),
+
+  categorias: () => requisitar<string[]>('/api/v1/estoque/categorias'),
+
+  produtos: () => requisitar<Produto[]>('/api/v1/estoque/produtos'),
+
+  produto: (id: number) => requisitar<Produto>(`/api/v1/estoque/produtos/${id}`),
+
+  criar: (dados: ProdutoRequest) =>
+    requisitar<Produto>('/api/v1/estoque/produtos', { metodo: 'POST', corpo: dados }),
+
+  atualizar: (id: number, dados: ProdutoRequest) =>
+    requisitar<Produto>(`/api/v1/estoque/produtos/${id}`, { metodo: 'PUT', corpo: dados }),
+
+  inativar: (id: number) =>
+    requisitar<void>(`/api/v1/estoque/produtos/${id}`, { metodo: 'DELETE' }),
+
+  reativar: (id: number) =>
+    requisitar<Produto>(`/api/v1/estoque/produtos/${id}/reativar`, { metodo: 'POST' }),
+
+  movimentacoes: (id: number) =>
+    requisitar<Movimentacao[]>(`/api/v1/estoque/produtos/${id}/movimentacoes`),
+
+  movimentar: (id: number, dados: MovimentacaoRequest) =>
+    requisitar<Produto>(`/api/v1/estoque/produtos/${id}/movimentacoes`, {
+      metodo: 'POST',
+      corpo: dados,
+    }),
+};
+
+export const clientesApi = {
+  resumo: () => requisitar<ClienteResumo>('/api/v1/clientes/resumo'),
+
+  listar: () => requisitar<Cliente[]>('/api/v1/clientes'),
+
+  buscar: (id: number) => requisitar<Cliente>(`/api/v1/clientes/${id}`),
+
+  criar: (dados: ClienteRequest) =>
+    requisitar<Cliente>('/api/v1/clientes', { metodo: 'POST', corpo: dados }),
+
+  atualizar: (id: number, dados: ClienteRequest) =>
+    requisitar<Cliente>(`/api/v1/clientes/${id}`, { metodo: 'PUT', corpo: dados }),
+
+  inativar: (id: number) => requisitar<void>(`/api/v1/clientes/${id}`, { metodo: 'DELETE' }),
+
+  reativar: (id: number) =>
+    requisitar<Cliente>(`/api/v1/clientes/${id}/reativar`, { metodo: 'POST' }),
 };

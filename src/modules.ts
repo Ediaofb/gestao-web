@@ -19,5 +19,5 @@ export const MODULOS_MENU: ModuloInfo[] = [
 
 /** Modulos que ainda nao tem tela propria: mostram "em construcao". */
 export const MODULOS_EM_CONSTRUCAO: ModuloInfo[] = MODULOS_MENU.filter(
-  (m) => m.codigo !== 'DASHBOARD' && m.codigo !== 'ADMINISTRACAO',
+  (m) => m.codigo !== 'DASHBOARD' && m.codigo !== 'ADMINISTRACAO' && m.codigo !== 'ESTOQUE' && m.codigo !== 'CLIENTES',
 );
