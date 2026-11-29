@@ -1,6 +1,6 @@
 import { tokenAtual } from '../auth/session';
 
-const API_URL: string = import.meta.env.VITE_API_URL ?? 'http://localhost:8080';
+const API_URL: string = (import.meta.env.VITE_API_URL ?? 'http://localhost:8080').replace(/\/+$/, '');
 
 /** Erro devolvido pela API (ou falha de conexao, com status 0). */
 export class ApiError extends Error {
@@ -65,9 +65,11 @@ export async function requisitar<T>(caminho: string, opcoes: Opcoes = {}): Promi
     cabecalhos['Content-Type'] = 'application/json';
   }
 
+  const url = `${API_URL}${caminho.startsWith('/') ? caminho : `/${caminho}`}`;
+
   let resposta: Response;
   try {
-    resposta = await fetch(`${API_URL}${caminho}`, {
+    resposta = await fetch(url, {
       method: metodo,
       headers: cabecalhos,
       body: corpo === undefined ? undefined : JSON.stringify(corpo),
