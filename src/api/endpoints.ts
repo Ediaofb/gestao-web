@@ -81,20 +81,20 @@
   };
 
   export const clientesApi = {
-    resumo: () => requisitar<ClienteResumo>('api/v1/clientes/resumo'),
+    resumo: () => requisitar<ClienteResumo>('/api/v1/clientes/resumo'),
 
-    listar: () => requisitar<Cliente[]>('api/v1/clientes'),
+    listar: () => requisitar<Cliente[]>('/api/v1/clientes'),
 
-    buscar: (id: number) => requisitar<Cliente>(`api/v1/clientes/${id}`),
+    buscar: (id: number) => requisitar<Cliente>(`/api/v1/clientes/${id}`),
 
     criar: (dados: ClienteRequest) =>
-      requisitar<Cliente>('api/v1/clientes', { metodo: 'POST', corpo: dados }),
+      requisitar<Cliente>('/api/v1/clientes', { metodo: 'POST', corpo: dados }),
 
     atualizar: (id: number, dados: ClienteRequest) =>
-      requisitar<Cliente>(`api/v1/clientes/${id}`, { metodo: 'PUT', corpo: dados }),
+      requisitar<Cliente>(`/api/v1/clientes/${id}`, { metodo: 'PUT', corpo: dados }),
 
-    inativar: (id: number) => requisitar<void>(`api/v1/clientes/${id}`, { metodo: 'DELETE' }),
+    inativar: (id: number) => requisitar<void>(`/api/v1/clientes/${id}`, { metodo: 'DELETE' }),
 
     reativar: (id: number) =>
-      requisitar<Cliente>(`api/v1/clientes/${id}/reativar`, { metodo: 'POST' }),
+      requisitar<Cliente>(`/api/v1/clientes/${id}/reativar`, { metodo: 'POST' }),
   };
