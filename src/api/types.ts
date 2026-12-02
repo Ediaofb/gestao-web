@@ -207,3 +207,104 @@ export interface ClienteResumo {
   aniversariantesMes: number;
   aniversariantesHoje: number;
 }
+
+// ------------------------------ PDV ------------------------------
+
+export type FormaPagamento = 'DINHEIRO' | 'PIX' | 'DEBITO' | 'CREDITO' | 'FIADO';
+export type TipoDesconto = 'VALOR' | 'PERCENTUAL';
+export type StatusVenda = 'CONCLUIDA' | 'CANCELADA';
+
+export interface CatalogoItem {
+  id: number;
+  tipo: TipoProduto;
+  codigo: string | null;
+  nome: string;
+  categoria: string | null;
+  unidade: string;
+  tamanho: string | null;
+  cor: string | null;
+  valorVenda: number;
+  /** Estoque (produto) ou kits possiveis; null = sem controle (servico). */
+  disponivel: number | null;
+}
+
+export interface ClienteBusca {
+  id: number;
+  nome: string;
+  documento: string | null;
+  telefone: string | null;
+}
+
+export interface ItemVendaRequest {
+  produtoId: number;
+  quantidade: number;
+  precoUnitario: number | null;
+  descontoTipo: TipoDesconto | null;
+  descontoValor: number | null;
+}
+
+export interface PagamentoRequest {
+  forma: FormaPagamento;
+  /** Em dinheiro, o valor ENTREGUE pelo cliente (o troco e calculado). */
+  valor: number;
+}
+
+export interface VendaRequest {
+  clienteId: number | null;
+  itens: ItemVendaRequest[];
+  descontoTipo: TipoDesconto | null;
+  descontoValor: number | null;
+  pagamentos: PagamentoRequest[];
+  observacao: string | null;
+}
+
+export interface VendaItem {
+  produtoId: number;
+  tipo: TipoProduto;
+  codigo: string | null;
+  nome: string;
+  unidade: string;
+  quantidade: number;
+  precoTabela: number;
+  precoUnitario: number;
+  desconto: number;
+  total: number;
+}
+
+export interface VendaPagamento {
+  forma: FormaPagamento;
+  valor: number;
+  aReceber: boolean;
+}
+
+export interface Venda {
+  id: number;
+  numero: number;
+  status: StatusVenda;
+  /** UTC, sem indicar o fuso. */
+  criadoEm: string;
+  clienteId: number | null;
+  clienteNome: string | null;
+  vendedorNome: string | null;
+  subtotal: number;
+  desconto: number;
+  total: number;
+  troco: number;
+  observacao: string | null;
+  itens: VendaItem[];
+  pagamentos: VendaPagamento[];
+  canceladaEm: string | null;
+  canceladaPorNome: string | null;
+  motivoCancelamento: string | null;
+}
+
+export interface VendaResumo {
+  id: number;
+  numero: number;
+  status: StatusVenda;
+  criadoEm: string;
+  clienteNome: string | null;
+  vendedorNome: string | null;
+  total: number;
+  formas: FormaPagamento[];
+}

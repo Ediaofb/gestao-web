@@ -4,6 +4,9 @@ import { RotaComPermissao } from './auth/RotaComPermissao';
 import { RotaProtegida } from './auth/RotaProtegida';
 import { Layout } from './components/Layout';
 import { MODULOS_EM_CONSTRUCAO } from './modules';
+import { PdvPage } from './pages/pdv/PdvPage';
+import { VendaDetalhePage } from './pages/pdv/VendaDetalhePage';
+import { VendasPage } from './pages/pdv/VendasPage';
 import { UsuarioDetalhePage } from './pages/admin/UsuarioDetalhePage';
 import { UsuariosPage } from './pages/admin/UsuariosPage';
 import { ClienteFormPage } from './pages/clientes/ClienteFormPage';
@@ -46,6 +49,13 @@ export default function App() {
                 <Route path="clientes" element={<ClientesPage />} />
                 <Route path="clientes/novo" element={<ClienteFormPage />} />
                 <Route path="clientes/:id" element={<ClienteFormPage />} />
+              </Route>
+
+              {/* PDV */}
+              <Route element={<RotaComPermissao modulo="PDV" />}>
+                <Route path="pdv" element={<PdvPage />} />
+                <Route path="pdv/vendas" element={<VendasPage />} />
+                <Route path="pdv/vendas/:id" element={<VendaDetalhePage />} />
               </Route>
 
               {/* Demais modulos: por enquanto so a tela "em construcao" */}

@@ -23,7 +23,7 @@ import {
   vendaPelaMargem,
 } from '../../util/formatar';
 import { MovimentacaoModal } from './MovimentacaoModal';
-import { nomeDoMotivo, nomeDoMovimento, SITUACOES, TIPOS, UNIDADES } from './rotulos';
+import { entraNoEstoque, nomeDoMotivo, nomeDoMovimento, SITUACOES, TIPOS, UNIDADES } from './rotulos';
 
 /**
  * Tela de cadastro/edicao. Rotas: /estoque/novo (sem id) e /estoque/:id.
@@ -504,7 +504,7 @@ function Historico({ produtoId, versao }: { produtoId: number; versao: number })
                   <td>{formatarDataHora(m.criadoEm)}</td>
                   <td>{nomeDoMovimento(m.tipo)}</td>
                   <td className="direita">
-                    {m.tipo === 'ENTRADA' ? '+' : '−'}
+                    {entraNoEstoque(m.tipo) ? '+' : '−'}
                     {formatarQuantidade(m.quantidade)}
                   </td>
                   <td className="direita">

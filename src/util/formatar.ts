@@ -146,3 +146,29 @@ export function linkMapa(c: {
     .join(', ');
   return endereco ? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(endereco)}` : null;
 }
+
+function doisDigitos(n: number): string {
+  return String(n).padStart(2, '0');
+}
+
+/** Data de hoje (no horario do computador) como "aaaa-mm-dd", sem passar pelo UTC. */
+export function hojeISO(): string {
+  return dataISO(new Date());
+}
+
+export function dataISO(data: Date): string {
+  return `${data.getFullYear()}-${doisDigitos(data.getMonth() + 1)}-${doisDigitos(data.getDate())}`;
+}
+
+/** "aaaa-mm-dd" de alguns dias atras (ou a frente, se negativo). */
+export function diasAtrasISO(dias: number): string {
+  const d = new Date();
+  d.setDate(d.getDate() - dias);
+  return dataISO(d);
+}
+
+/** Primeiro dia do mes atual, "aaaa-mm-01". */
+export function inicioDoMesISO(): string {
+  const d = new Date();
+  return `${d.getFullYear()}-${doisDigitos(d.getMonth() + 1)}-01`;
+}

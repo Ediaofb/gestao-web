@@ -705,3 +705,154 @@ textarea {
     grid-template-columns: 1fr 1fr;
   }
 }
+
+/* ------------------------------ PDV ------------------------------ */
+
+.abas {
+  display: flex;
+  gap: 0.25rem;
+  margin-bottom: 1rem;
+  border-bottom: 1px solid var(--cor-borda);
+}
+
+.aba {
+  padding: 0.5rem 1rem;
+  border-bottom: 3px solid transparent;
+  text-decoration: none;
+  color: var(--cor-texto-suave);
+  font-weight: 600;
+}
+
+.aba.ativa {
+  color: var(--cor-primaria);
+  border-bottom-color: var(--cor-primaria);
+}
+
+.pdv-grade {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+  gap: 1rem;
+  align-items: start;
+}
+
+@media (max-width: 1000px) {
+  .pdv-grade {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.pdv-busca input {
+  font-size: 1.05rem;
+}
+
+.resultados {
+  list-style: none;
+  margin: 0.5rem 0 0;
+  padding: 0;
+  border: 1px solid var(--cor-borda);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.resultados li + li {
+  border-top: 1px solid var(--cor-borda);
+}
+
+.resultado {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  width: 100%;
+  padding: 0.6rem 0.8rem;
+  text-align: left;
+  font: inherit;
+  color: inherit;
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+}
+
+.resultado:hover,
+.resultado:focus-visible {
+  background: var(--cor-primaria-suave);
+}
+
+.resultado-vazio {
+  padding: 0.6rem 0.8rem;
+}
+
+.campo-curto {
+  width: 5.5rem;
+  padding: 0.35rem 0.5rem;
+}
+
+.campo-mini {
+  width: 4rem;
+  padding: 0.35rem 0.3rem;
+  margin-left: 0.25rem;
+}
+
+.resumo-linha {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  margin: 0.5rem 0;
+}
+
+.resumo-total {
+  border-top: 1px solid var(--cor-borda);
+  padding-top: 0.5rem;
+}
+
+.total-grande {
+  font-size: 1.75rem;
+  font-weight: 700;
+}
+
+.pagamento-linha {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr auto;
+  gap: 0.5rem;
+  align-items: center;
+  margin: 0.5rem 0;
+}
+
+.venda-concluida {
+  text-align: center;
+  max-width: 480px;
+  margin: 1rem auto;
+}
+
+.venda-concluida .troco {
+  font-size: 1.4rem;
+}
+
+.centralizado {
+  justify-content: center;
+}
+
+.venda-totais {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1rem;
+}
+
+.filtros-vendas {
+  margin-top: 0.75rem;
+}
+
+@media print {
+  .menu,
+  .menu-fundo,
+  .topo,
+  .no-print {
+    display: none !important;
+  }
+  .app {
+    display: block;
+  }
+  .cartao {
+    box-shadow: none;
+  }
+}

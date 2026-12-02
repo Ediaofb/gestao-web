@@ -56,6 +56,8 @@ const TODOS_MOTIVOS: Record<string, string> = {
   REPOSICAO: 'Reposição',
   DEVOLUCAO: 'Devolução',
   AJUSTE_CONTAGEM: 'Ajuste de contagem',
+  VENDA: 'Venda',
+  CANCELAMENTO_VENDA: 'Cancelamento de venda',
   OUTROS: 'Outros',
 };
 
@@ -64,5 +66,21 @@ export function nomeDoMotivo(motivo: string): string {
 }
 
 export function nomeDoMovimento(tipo: string): string {
-  return tipo === 'ENTRADA' ? 'Entrada' : tipo === 'BAIXA_INTERNA' ? 'Baixa interna' : tipo;
+  switch (tipo) {
+    case 'ENTRADA':
+      return 'Entrada';
+    case 'BAIXA_INTERNA':
+      return 'Baixa interna';
+    case 'VENDA':
+      return 'Venda';
+    case 'ESTORNO_VENDA':
+      return 'Estorno de venda';
+    default:
+      return tipo;
+  }
+}
+
+/** Movimentacoes que somam ao estoque (as demais tiram). */
+export function entraNoEstoque(tipo: string): boolean {
+  return tipo === 'ENTRADA' || tipo === 'ESTORNO_VENDA';
 }
